@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Processing Request</h1>
+
+  <progress id="progress" value="0" max="100"></progress>
+  <p id="status">Waiting...</p>
+
+  <script>
+    let value = 0;
+
+    const timer = setInterval(() => {
+      value += 10;
+      document.getElementById("progress").value = value;
+
+      document.getElementById("status").textContent =
+        value + "% completed";
+
+      if (value >= 100) {
+        clearInterval(timer);
+        document.getElementById("status").textContent =
+          "Processing complete!";
+      }
+    }, 300);
+  </script>
+</body>
+</html>
