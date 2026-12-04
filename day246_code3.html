@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Search Students</h1>
+
+  <input type="search" id="search" placeholder="Search by name">
+
+  <ul id="students">
+    <li>Rahul</li>
+    <li>Priya</li>
+    <li>Arjun</li>
+  </ul>
+
+  <script>
+    document.getElementById("search").addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+
+      document.querySelectorAll("#students li").forEach(item => {
+        item.hidden = !item.textContent.toLowerCase().includes(query);
+      });
+    });
+  </script>
+</body>
+</html>
