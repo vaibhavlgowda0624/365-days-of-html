@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Password Visibility</h1>
+
+  <input type="password" id="password">
+
+  <button onclick="togglePassword()">Show / Hide</button>
+
+  <script>
+    function togglePassword() {
+      const field = document.getElementById("password");
+
+      field.type =
+        field.type === "password" ? "text" : "password";
+    }
+  </script>
+</body>
+</html>
