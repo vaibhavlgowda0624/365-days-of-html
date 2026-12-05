@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Dynamic Task List</h1>
+
+  <input id="task" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("task");
+      const value = input.value.trim();
+
+      if (!value) return;
+
+      const item = document.createElement("li");
+      item.textContent = value;
+
+      document.getElementById("list").appendChild(item);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
