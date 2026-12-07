@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>API Connection</h1>
+
+  <button onclick="loadData()">Connect</button>
+  <p id="result"></p>
+
+  <script>
+    async function loadData() {
+      try {
+        const response = await fetch("http://localhost:8000");
+        const data = await response.json();
+
+        document.getElementById("result").textContent =
+          data.message;
+      } catch {
+        document.getElementById("result").textContent =
+          "Connection failed";
+      }
+    }
+  </script>
+</body>
+</html>
