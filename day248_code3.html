@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Session Counter</h1>
+
+  <p id="count"></p>
+
+  <button onclick="increase()">Increase</button>
+
+  <script>
+    let count = Number(sessionStorage.getItem("count") || 0);
+
+    function display() {
+      document.getElementById("count").textContent =
+        "Count: " + count;
+    }
+
+    function increase() {
+      count++;
+      sessionStorage.setItem("count", count);
+      display();
+    }
+
+    display();
+  </script>
+</body>
+</html>
