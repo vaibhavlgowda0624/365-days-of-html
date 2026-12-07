@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Personal Notes</h1>
+
+  <textarea id="note" placeholder="Write a note"></textarea>
+  <button onclick="saveNote()">Save</button>
+
+  <script>
+    document.getElementById("note").value =
+      localStorage.getItem("myNote") || "";
+
+    function saveNote() {
+      localStorage.setItem(
+        "myNote",
+        document.getElementById("note").value
+      );
+
+      alert("Note saved");
+    }
+  </script>
+</body>
+</html>
