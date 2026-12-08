@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Login Security</h1>
+
+  <p id="attempts">Failed attempts: 0</p>
+  <button onclick="failLogin()">Simulate Failed Login</button>
+
+  <script>
+    let count = 0;
+
+    function failLogin() {
+      count++;
+
+      document.getElementById("attempts").textContent =
+        "Failed attempts: " + count;
+
+      if (count >= 3) {
+        alert("Warning: Multiple failed login attempts!");
+      }
+    }
+  </script>
+</body>
+</html>
