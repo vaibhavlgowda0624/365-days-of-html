@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Marks Calculator</h1>
+
+  <input type="number" id="m1" placeholder="Subject 1">
+  <input type="number" id="m2" placeholder="Subject 2">
+  <input type="number" id="m3" placeholder="Subject 3">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      const fields = ["m1", "m2", "m3"];
+
+      const marks = fields.map(id =>
+        Number(document.getElementById(id).value)
+      );
+
+      if (fields.some(id => document.getElementById(id).value === "") ||
+          marks.some(mark => !Number.isFinite(mark) || mark < 0 || mark > 100)) {
+        document.getElementById("result").textContent =
+          "Enter valid marks between 0 and 100.";
+        return;
+      }
+
+      const average = marks.reduce((a, b) => a + b, 0) / marks.length;
+
+      document.getElementById("result").textContent =
+        "Average: " + average.toFixed(2) + "%";
+    }
+  </script>
+</body>
+</html>
